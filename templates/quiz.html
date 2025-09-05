@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Your Quiz</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" rel="stylesheet">
+</head>
+<body class="container">
+  <h1>📝 Your Quiz</h1>
+  {% if not done %}
+  <form action="{{ url_for('grade') }}" method="post">
+    {% for q in quiz %}
+      {% set i = loop.index0 %}
+      <article>
+        <h4>Q{{ i+1 }}. {{ q.question }}</h4>
+        {% for opt in q.options %}
+          <label>
+            <input type="radio" name="q{{ i }}" value="{{ opt }}" required />
+            {{ opt }}
+          </label><br/>
+        {% endfor %}
+      </article>
+    {% endfor %}
+    <button type="submit">Submit Answers ✅</button>
+  </form>
+  {% else %}
+    <article class="contrast">
+      <h3>Score: {{ score }} / {{ quiz|length }}</h3>
+    </article>
+    {% for q in quiz %}
+      {% set i = loop.index0 %}
+      <details>
+        <summary><strong>Q{{ i+1 }}.</strong> {{ q.question }}</summary>
+        <p><strong>Your answer:</strong> {{ user[i] or "—" }}</p>
+        <p><strong>Correct:</strong> {{ q.answer }}</p>
+        <p><em>{{ q.explanation }}</em></p>
+        <ul>
+        {% for opt in q.options %}
+          <li{% if opt == q.answer %} style="font-weight:bold"{% endif %}>{{ opt }}</li>
+        {% endfor %}
+        </ul>
+      </details>
+    {% endfor %}
+    <p><a href="{{ url_for('index') }}">← Generate another quiz</a></p>
+  {% endif %}
+</body>
+</html>

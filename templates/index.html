@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Gemini Quiz Generator</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" rel="stylesheet">
+</head>
+<body class="container">
+  <h1>🧠 Gemini Quiz Generator</h1>
+  <p>Generate MCQs from a topic or a PDF using Google Gemini.</p>
+
+  {% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <article class="contrast">
+      {% for m in messages %}<p>{{ m }}</p>{% endfor %}
+    </article>
+  {% endif %}
+  {% endwith %}
+
+  <form action="{{ url_for('generate') }}" method="post" enctype="multipart/form-data">
+    <fieldset>
+      <label>
+        Mode
+        <select name="mode" id="mode" onchange="toggleMode()">
+          <option value="topic">Topic</option>
+          <option value="pdf">PDF</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <div id="topicBox">
+      <label>Topic
+        <input type="text" name="topic" placeholder="e.g., Backpropagation basics" />
+      </label>
+    </div>
+
+    <div id="pdfBox" style="display:none;">
+      <label>Upload PDF
+        <input type="file" name="pdf" accept=".pdf" />
+      </label>
+    </div>
+
+    <div class="grid">
+      <label>Difficulty
+        <select name="level">
+          <option>beginner</option>
+          <option>intermediate</option>
+          <option>advanced</option>
+        </select>
+      </label>
+      <label># Questions
+        <input type="number" name="num_q" value="5" min="3" max="15" />
+      </label>
+    </div>
+
+    <button type="submit">Generate Quiz ▶</button>
+  </form>
+
+  <script>
+    function toggleMode(){
+      const mode = document.getElementById('mode').value;
+      document.getElementById('topicBox').style.display = (mode === 'topic') ? '' : 'none';
+      document.getElementById('pdfBox').style.display   = (mode === 'pdf')   ? '' : 'none';
+    }
+  </script>
+</body>
+</html>
