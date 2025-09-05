@@ -21,7 +21,7 @@ The app uses the **Google Gemini API** in **JSON Mode** to ensure well-structure
 ## 📂 Project Structure
 
 ```
-gemini-quiz/
+gemini-quiz-app/
 ├─ app.py               # Flask app (main logic)
 ├─ requirements.txt     # Dependencies
 ├─ README.md            # This file
@@ -119,15 +119,4 @@ docker run -p 5000:5000 gemini-quiz
 - Upload **multiple PDFs** and quiz across them  
 - Difficulty adaptive quizzes  
 - RAG-style pipeline (split PDFs, index, context-limited quiz)  
-- Deploy on AWS EC2 with HTTPS  
-
----
-
-## 📜 License
-MIT License – free to use, modify, and share.  
-
----
-
-## 🙌 Acknowledgments
-- Google Gemini team for the [Gemini API](https://ai.google.dev/)  
-- [PicoCSS](https://picocss.com/) for the UI framework  
+- Deploy on AWS EC2 with HTTPS 
